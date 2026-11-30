@@ -8,6 +8,10 @@ go to design browser then select only family related macros and right click go t
 writeFPlanScript -fileName macro_location_30_nov.tcl -sections {blocks}
 
 
+legalizePin -pin * -moveFixedPin 
+
+setPtnPinStatus -pin * -status FIXED      
+
 setInstancePlacementStatus -allHardMacros -Status fixed  
 set
 
