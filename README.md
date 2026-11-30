@@ -1,6 +1,6 @@
 # cadence_eork 
 
-FloorPlan -site CoreSite -d 6250 5150 120 120 120 120 
+FloorPlan -site CoreSite -d 6250 5150 120 120 120 120
 saveIOFile name.pin.io
 loadIoFile name.pin.io
 
