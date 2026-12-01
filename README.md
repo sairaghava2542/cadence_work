@@ -36,6 +36,7 @@ addHaloToBlock {3.0 3.0 3.0 3.0} -allMacro
 setInstancePlacementStatus -allHardMacros -status fixed  
 
 ===================================================================
+clearGlobalNets
 globalNetConnect VDD -type pgpin -pin VDD -inst * -module {}
 globalNetConnect VSS -type pgpin -pin VSS -inst * -module {}
 globalNetConnect VDD -type tiehi -inst * -module {}
