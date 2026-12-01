@@ -1,6 +1,6 @@
 # cadence_eork 
 
-FloorPlan -site CoreSite -d 6250 5150 120 120 120 120
+    FloorPlan -site CoreSite -d 6250 5150 120 120 120 120
 saveIOFile name.pin.io
 loadIoFile name.pin.io
 
@@ -25,4 +25,44 @@ puts "Output Ports ([llength $out_ports]) : $out_ports"
 puts "Inout Ports  ([llength $inout_ports]) : $inout_ports
 
 checkPinAssignment 
+
+==========================================================================================================================
+1_dec 
+source macro_location_30_nov.tcl
+setInstancePlacementStatus -allHardMacros -status placed 
+
+addHaloToBlock {3.0 3.0 3.0 3.0} -allMacro 
+
+setInstancePlacementStatus -allHardMacros -status fixed  
+
+===================================================================
+globalNetConnect VDD -type pgpin -pin VDD -inst * -module {}
+globalNetConnect VSS -type pgpin -pin VSS -inst * -module {}
+globalNetConnect VDD -type tiehi -inst * -module {}
+globalNetConnect VSS -type tielo -inst * -module {}
+
+addRing -nets {VDD VSS} -type core_rings -follow core -layer {top Metal9 bottom Metal9 left Metal8 right Metal8} -width {top 3.0 bottom 3.0 left 3.0 right 3.0} -spacing {top 15.0 bottom 15.0 left 15.0 right 15.0} -center 1 -extend_corner {tl tr bl br lt lb rt rb}
+
+**
+**
+addStripe -nets {VDD VSS} -layer M6 -direction vertical \
+          -width 3.0 -spacing 3.0 -set_to_set_distance 50.0 \
+          -start_from left -start_offset 5.0
+
+
+to delete  " deleteAllPowerPreroutes  " it will remove all power shapes 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
