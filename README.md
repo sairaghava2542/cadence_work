@@ -47,15 +47,25 @@ addRing -nets {VDD VSS} -type core_rings -follow core -layer {top Metal9 bottom 
 **
 **
 addStripe -nets {VDD VSS} -layer M6 -direction vertical \
-          -width 3.0 -spacing 3.0 -set_to_set_distance 50.0 \
+          -width 3.0 -spacing 6.0 -set_to_set_distance 390.0 \
           -start_from left -start_offset 5.0
 
 
 to delete  " deleteAllPowerPreroutes  " it will remove all power shapes 
 
 
+   setEndCapMode -leftEdge FILL2 -rightEdge FILL2 -prefix ENDCAP
+deleteInst FILL*
+   addEndCap -coreBoundaryOnly -prefix ENDCAP
+   deleteInst ENDCAP_10041
+
+ 
+deleteFiller  -prefix FILL1
 
 
+ addWellTap -cell FILL2 -checkerBoard -cellInterval 100 -inrowOffset 30
+
+#############P
 
 
 
