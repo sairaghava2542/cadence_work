@@ -53,7 +53,6 @@ addStripe -nets {VDD VSS} -layer M6 -direction vertical \
 
 to delete  " deleteAllPowerPreroutes  " it will remove all power shapes 
 
-
    setEndCapMode -leftEdge FILL2 -rightEdge FILL2 -prefix ENDCAP
 deleteInst FILL*
    addEndCap -coreBoundaryOnly -prefix ENDCAP
